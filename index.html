@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f7f2">
+<title>Korean Reading Lab</title>
+<style>
+:root{--bg:#f7f7f2;--paper:#fff;--ink:#242824;--muted:#68716a;--line:#e4e8e1;--green:#28634c;--green-soft:#e5f1e9;--orange:#a85b17;--red:#b33b3b;--yellow:#f3e7a8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;font-size:15px}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;background:var(--green);color:white;font-weight:650}button.secondary{background:#edf0eb;color:var(--ink)}button.ghost{background:transparent;color:var(--green);padding:8px}button.danger{background:#fbe9e7;color:#a22}input,textarea,select{width:100%;border:1px solid var(--line);background:white;border-radius:12px;padding:12px;color:var(--ink)}textarea{min-height:110px;resize:vertical}.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px calc(90px + env(safe-area-inset-bottom))}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 14px}.brand{font-weight:800;letter-spacing:-.03em;font-size:19px}.sub{color:var(--muted);font-size:12px}.view{display:none}.view.active{display:block}.hero{background:var(--green);color:white;border-radius:20px;padding:20px;margin:8px 0 18px}.hero h1{font-size:24px;margin:4px 0 8px}.hero p{margin:0;color:#e0eee5}.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px}.section-head h2{font-size:17px;margin:0}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.pill{display:inline-block;border-radius:999px;background:#edf0eb;color:#536056;padding:4px 9px;font-size:12px}.muted{color:var(--muted)}.article-title{font-weight:750;font-size:17px;margin:6px 0}.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px;z-index:10}.bottom button{flex:1;max-width:145px;background:transparent;color:var(--muted);font-size:12px;padding:8px 2px}.bottom button.active{background:var(--green-soft);color:var(--green)}.bottom span{display:block;font-size:19px;margin-bottom:2px}.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.tabs{display:flex;gap:6px;overflow:auto;margin:14px 0}.tabs button{white-space:nowrap;background:#e9ece7;color:#536056;padding:9px 12px}.tabs button.active{background:var(--green);color:white}.korean{font-size:18px;line-height:1.95;white-space:pre-wrap}.word{border-bottom:2px solid #c3d7c9;cursor:pointer}.word.saved{background:#e5f1e9;border-color:#28634c}.stat{display:flex;gap:8px}.stat .card{flex:1;text-align:center}.num{font-size:25px;font-weight:800}.empty{text-align:center;padding:28px 12px;color:var(--muted)}.sheet{position:fixed;inset:0;background:#0006;display:none;align-items:flex-end;z-index:20}.sheet.open{display:flex}.sheet-inner{background:var(--paper);border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));width:100%;max-width:760px;margin:auto;max-height:85vh;overflow:auto}.sheet-head{display:flex;justify-content:space-between;align-items:center}.sheet h2{margin:0}.small{font-size:12px}.divider{height:1px;background:var(--line);margin:12px 0}.tag{font-size:12px;border-radius:7px;padding:3px 7px;background:#fff4cf;color:#7b5a00}.notice{background:#fff5d9;padding:12px;border-radius:12px;font-size:13px;color:#745b1c}.inline-actions{display:flex;gap:8px;margin-top:12px}.inline-actions button{flex:1}.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="brand">Korean Reading Lab</div><div class="sub">Personal Korean Learning System</div></div><button class="secondary" id="backupBtn">バックアップ</button></header>
+<section id="home" class="view active">
+ <div class="hero"><div class="sub" style="color:#c8dfd0">오늘의 학습 · 今日の学習</div><h1>記事から、韓国語を自分のものに。</h1><p>読んで、保存して、忘れる前に復習する。</p><div style="margin-top:16px"><button id="quickAdd" style="background:white;color:var(--green)">＋ 記事を追加</button></div></div>
+ <div class="stat"><div class="card"><div class="num" id="dueCount">0</div><div class="sub">今日の復習</div></div><div class="card"><div class="num" id="articleCount">0</div><div class="sub">保存記事</div></div><div class="card"><div class="num" id="wordCount">0</div><div class="sub">単語帳</div></div></div>
+ <div class="section-head"><h2>今日の復習</h2><button class="ghost" data-go="review">すべて見る →</button></div><div id="homeDue"></div>
+ <div class="section-head"><h2>最近の記事</h2><button class="ghost" data-go="articles">一覧 →</button></div><div id="recentArticles"></div>
+</section>
+<section id="articles" class="view"><div class="section-head"><h2>記事ライブラリ</h2><button id="addArticleBtn">＋ 追加</button></div><div id="articleList"></div></section>
+<section id="reader" class="view"><button class="ghost" id="backArticles">← 記事一覧</button><div id="readerContent"></div></section>
+<section id="review" class="view"><div class="section-head"><h2>今日の復習</h2><span class="pill" id="reviewRemaining">0件</span></div><div id="reviewArea"></div></section>
+<section id="vocab" class="view"><div class="section-head"><h2>マイ単語帳</h2><span class="pill" id="vocabTotal">0語</span></div><input id="vocabSearch" placeholder="韓国語・日本語で検索"><div id="vocabList"></div></section>
+<section id="settings" class="view"><div class="section-head"><h2>設定・データ</h2></div><div class="card"><h3>バックアップと復元</h3><p class="muted">記事・語彙・復習履歴をJSONファイルとして保存できます。</p><div class="row"><button id="exportBtn">JSONを書き出す</button><button class="secondary" id="importBtn">JSONを復元</button></div><input type="file" id="importFile" accept="application/json" class="hidden"></div><div class="card"><h3>AI教材生成について</h3><p class="muted">この試作版はローカル保存と学習操作を実装しています。AI解析・URL本文取得はAPIサーバー接続が必要です。記事本文を貼り付けて教材として保存できます。</p></div><div class="card"><h3>データ管理</h3><button class="danger" id="clearBtn">すべてのデータを削除</button></div></section>
+</div>
+<nav class="bottom"><button class="active" data-go="home"><span>⌂</span>ホーム</button><button data-go="articles"><span>▤</span>記事</button><button data-go="review"><span>↻</span>復習</button><button data-go="vocab"><span>▣</span>単語帳</button><button data-go="settings"><span>⚙</span>設定</button></nav>
+<div class="sheet" id="addSheet"><div class="sheet-inner"><div class="sheet-head"><h2>記事を追加</h2><button class="ghost" data-close="addSheet">閉じる</button></div><p class="muted small">記事URLと本文を入力してください。URLからの自動取得はサーバー接続後に利用できます。</p><div class="field"><label>記事URL（任意）</label><input id="newUrl" type="url" placeholder="https://..."></div><div class="field"><label>記事タイトル</label><input id="newTitle" placeholder="記事タイトル"></div><div class="field"><label>出典・メディア名</label><input id="newSource" placeholder="例：연합뉴스"></div><div class="field"><label>韓国語本文</label><textarea id="newContent" placeholder="기사 본문을 여기에 붙여넣으세요."></textarea></div><div class="field"><label>ジャンル</label><select id="newGenre"><option>社会</option><option>政治</option><option>経済</option><option>文化</option><option>科学</option><option>生活</option><option>その他</option></select></div><button id="saveArticle" style="width:100%">記事を保存して読む</button></div></div>
+<div class="sheet" id="wordSheet"><div class="sheet-inner"><div class="sheet-head"><h2 id="wordSheetTitle">語彙</h2><button class="ghost" data-close="wordSheet">閉じる</button></div><div id="wordSheetBody"></div></div></div>
+<div class="sheet" id="answerSheet"><div class="sheet-inner"><div class="sheet-head"><h2>復習の回答</h2><button class="ghost" data-close="answerSheet">閉じる</button></div><div id="answerBody"></div></div></div>
+<script>
+const DBKEY='krl_mvp_v1';
+const uid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();
+const today=()=>new Date().toISOString().slice(0,10);
+let state={articles:[],vocabulary:[],reviews:[],settings:{}};
+let currentArticle=null,currentTab='原文',currentReview=null;
+async function load(){try{const raw=localStorage.getItem(DBKEY);if(raw)state=JSON.parse(raw)}catch(e){};renderAll()}
+function save(){try{localStorage.setItem(DBKEY,JSON.stringify(state));return true}catch(e){alert('保存できません。端末の空き容量を確認してください。');return false}}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function nav(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.bottom button').forEach(x=>x.classList.toggle('active',x.dataset.go===id));if(id==='home')renderHome();if(id==='articles')renderArticles();if(id==='review')renderReview();if(id==='vocab')renderVocab();window.scrollTo(0,0)}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.go)));
+function openSheet(id){document.getElementById(id).classList.add('open')}function closeSheet(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeSheet(b.dataset.close));
+function addSheet(){['newUrl','newTitle','newSource','newContent'].forEach(id=>document.getElementById(id).value='');openSheet('addSheet')}
+document.getElementById('quickAdd').onclick=addSheet;document.getElementById('addArticleBtn').onclick=addSheet;
+document.getElementById('saveArticle').onclick=()=>{
+ const content=document.getElementById('newContent').value.trim(),title=document.getElementById('newTitle').value.trim();
+ if(!content){alert('韓国語本文を入力してください。');return}
+ const url=document.getElementById('newUrl').value.trim();
+ if(url&&state.articles.some(a=>a.url===url)){alert('このURLの記事は登録済みです。');return}
+ const article={id:uid(),url,title:title||content.slice(0,42),source:document.getElementById('newSource').value.trim(),genre:document.getElementById('newGenre').value,publishedAt:'',importedAt:new Date().toISOString(),content,paragraphs:content.split(/\n+/).filter(Boolean),readingStatus:'未読',readingPosition:0,analysis:null,words:[]};
+ state.articles.unshift(article);save();closeSheet('addSheet');openArticle(article.id);renderAll();
+};
+function renderAll(){renderHome();renderArticles();renderVocab();renderReview()}
+function renderHome(){
+ const due=state.vocabulary.filter(v=>v.nextReviewAt<=today());
+ document.getElementById('dueCount').textContent=due.length;document.getElementById('articleCount').textContent=state.articles.length;document.getElementById('wordCount').textContent=state.vocabulary.length;
+ document.getElementById('homeDue').innerHTML=due.slice(0,3).map(v=>`<div class="card row"><div><b>${esc(v.lemma)}</b><div class="sub">${esc(v.meaningJa||'意味未登録')}</div></div><button onclick="startReview('${v.id}')">復習する</button></div>`).join('')||'<div class="card empty">今日の復習はありません。単語を保存すると、ここに表示されます。</div>';
+ document.getElementById('recentArticles').innerHTML=state.articles.slice(0,3).map(a=>articleCard(a)).join('')||'<div class="card empty">記事を追加して学習を始めましょう。</div>';
+}
+function articleCard(a){return `<div class="card" onclick="openArticle('${a.id}')"><div class="sub">${esc(a.source||'出典未設定')} · ${esc(a.genre||'')}</div><div class="article-title">${esc(a.title)}</div><div class="sub">${a.readingStatus||'未読'} · ${a.words?.length||0}語保存</div></div>`}
+function renderArticles(){document.getElementById('articleList').innerHTML=state.articles.map(articleCard).join('')||'<div class="card empty">まだ記事がありません。右上の「追加」から登録してください。</div>'}
+function openArticle(id){currentArticle=state.articles.find(a=>a.id===id);if(!currentArticle)return;currentArticle.readingStatus='読書中';save();currentTab='原文';nav('reader');renderReader()}
+document.getElementById('backArticles').onclick=()=>nav('articles');
+function renderReader(){
+ const a=currentArticle;if(!a)return;
+ let tabs=['原文','概要','語彙','文法','問題'];
+ let body='';
+ if(currentTab==='原文'){
+   const words=[...state.vocabulary].sort((x,y)=>y.lemma.length-x.lemma.length);
+   const paragraphs=(a.paragraphs||[a.content]).map((p,i)=>`<p>${highlightText(p,words,a.id)}</p>`).join('');
+   body=`<div class="korean">${paragraphs}</div><div class="divider"></div><button class="secondary" onclick="markRead('${a.id}')">読了にする</button>`;
+ }else if(currentTab==='概要'){body=a.analysis?`<p>${esc(a.analysis.summaryJa||'')}</p>`:'<div class="notice">この試作版ではAI要約は未接続です。記事本文を読みながら語彙を保存できます。</div>'}
+ else if(currentTab==='語彙'){body=(a.words||[]).map(id=>state.vocabulary.find(v=>v.id===id)).filter(Boolean).map(v=>`<div class="card" onclick="showWord('${v.id}')"><b>${esc(v.lemma)}</b> — ${esc(v.meaningJa||'意味未登録')}</div>`).join('')||'<p class="muted">記事中の語彙をタップして単語帳に保存してください。</p>'}
+ else if(currentTab==='文法'){body='<div class="notice">AI文法解析はAPI接続後に生成されます。重要な文法表現は単語帳に保存できます。</div>'}
+ else {body='<div class="notice">理解度問題・作文課題はAI教材生成機能の接続後に利用できます。</div>'}
+ document.getElementById('readerContent').innerHTML=`<div class="sub">${esc(a.source||'')} · ${esc(a.genre||'')}</div><h2>${esc(a.title)}</h2><div class="tabs">${tabs.map(t=>`<button class="${t===currentTab?'active':''}" onclick="setTab('${t}')">${t}</button>`).join('')}</div><div class="card">${body}</div>`;
+}
+function setTab(t){currentTab=t;renderReader()}
+function highlightText(text,words,articleId){
+ let out=esc(text);
+ // Wrap exact lemma/surface matches in clickable tokens; preserve whitespace.
+ for(const v of words){for(const form of [v.lemma,...(v.surfaceForms||[])].filter(Boolean).sort((a,b)=>b.length-a.length)){const safe=esc(form);if(!safe)continue;out=out.replace(new RegExp(safe.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'),`<span class="word saved" onclick="showWord('${v.id}')">${safe}</span>`)}}
+ // allow tapping any Korean whitespace-delimited token to add it
+ out=out.replace(/([\uac00-\ud7a3]+(?:[\uac00-\ud7a3]+)?)/g,match=>`<span class="word" onclick="quickWord('${esc(match)}','${articleId}')">${match}</span>`);
+ return out;
+}
+function markRead(id){let a=state.articles.find(x=>x.id===id);if(a){a.readingStatus='読了';save();renderReader();renderHome()}}
+function quickWord(form,articleId){const found=state.vocabulary.find(v=>v.lemma===form);if(found){showWord(found.id);return}document.getElementById('wordSheetTitle').textContent=form;document.getElementById('wordSheetBody').innerHTML=`<div class="field"><label>原形</label><input id="wvLemma" value="${esc(form)}"></div><div class="field"><label>日本語の意味</label><input id="wvMeaning" placeholder="意味を入力"></div><div class="field"><label>品詞</label><select id="wvPos"><option>名詞</option><option>動詞</option><option>形容詞</option><option>副詞</option><option>表現</option><option>その他</option></select></div><p class="muted small">出典記事：${esc(currentArticle?.title||'')}</p><button style="width:100%" onclick="saveWord('${articleId}','${esc(form)}')">単語帳に保存</button>`;openSheet('wordSheet')}
+function saveWord(articleId,form){const lemma=document.getElementById('wvLemma').value.trim()||form;let v=state.vocabulary.find(x=>x.lemma===lemma);if(!v){v={id:uid(),lemma,displayForm:form,surfaceForms:[form],meaningJa:document.getElementById('wvMeaning').value.trim(),partOfSpeech:document.getElementById('wvPos').value,status:'未習得',savedAt:new Date().toISOString(),nextReviewAt:today(),interval:0,ease:2.5,reviewCount:0,correctCount:0,examples:[],notes:''};state.vocabulary.push(v)}
+ const a=state.articles.find(x=>x.id===articleId);if(a&&!a.words.includes(v.id))a.words.push(v.id);
+ if(a){v.examples.push({articleId,sentence:form,addedAt:new Date().toISOString()})}
+ save();closeSheet('wordSheet');renderAll();if(currentArticle)renderReader()}
+function showWord(id){const v=state.vocabulary.find(x=>x.id===id);if(!v)return;document.getElementById('wordSheetTitle').textContent=v.lemma;document.getElementById('wordSheetBody').innerHTML=`<div class="card"><span class="pill">${esc(v.partOfSpeech||'')}</span><h2>${esc(v.meaningJa||'意味未登録')}</h2><p class="muted">習得状況：${esc(v.status||'未習得')}</p><p>復習期限：${esc(v.nextReviewAt||'未設定')}</p></div><div class="field"><label>意味</label><input id="editMeaning" value="${esc(v.meaningJa||'')}"></div><div class="field"><label>メモ</label><textarea id="editNotes">${esc(v.notes||'')}</textarea></div><button style="width:100%" onclick="saveWordEdit('${id}')">変更を保存</button><div class="inline-actions"><button class="secondary" onclick="startReview('${id}')">今すぐ復習</button><button class="danger" onclick="removeFromBook('${id}')">単語帳から削除</button></div><div class="divider"></div><b>出現記事・例文</b>${(v.examples||[]).map(e=>{let a=state.articles.find(x=>x.id===e.articleId);return `<div class="card" onclick="openArticle('${e.articleId}')">${esc(a?.title||'記事')}<p>${esc(e.sentence)}</p></div>`}).join('')}`;openSheet('wordSheet')}
+function saveWordEdit(id){let v=state.vocabulary.find(x=>x.id===id);if(v){v.meaningJa=document.getElementById('editMeaning').value;v.notes=document.getElementById('editNotes').value;save();closeSheet('wordSheet');renderVocab()}}
+function removeFromBook(id){state.vocabulary=state.vocabulary.filter(v=>v.id!==id);save();closeSheet('wordSheet');renderAll()}
+function renderVocab(){const q=(document.getElementById('vocabSearch')?.value||'').toLowerCase();let arr=state.vocabulary.filter(v=>(v.lemma+' '+(v.meaningJa||'')).toLowerCase().includes(q));document.getElementById('vocabTotal').textContent=state.vocabulary.length+'語';document.getElementById('vocabList').innerHTML=arr.map(v=>`<div class="card row" onclick="showWord('${v.id}')"><div><b>${esc(v.lemma)}</b><div class="sub">${esc(v.meaningJa||'意味未登録')}</div></div><span class="pill">${esc(v.status||'未習得')}</span></div>`).join('')||'<div class="empty">単語がありません。</div>'}
+document.getElementById('vocabSearch').addEventListener('input',renderVocab);
+function renderReview(){const due=state.vocabulary.filter(v=>v.nextReviewAt<=today());document.getElementById('reviewRemaining').textContent=due.length+'件';document.getElementById('reviewArea').innerHTML=due.length?due.map(v=>`<div class="card"><div class="sub">${esc(v.partOfSpeech||'語彙')}</div><h2>${esc(v.lemma)}</h2><p class="muted">意味を思い出してから答えを確認してください。</p><button onclick="startReview('${v.id}')">答えを確認</button></div>`).join(''):'<div class="card empty">復習対象はありません。記事から語彙を保存すると、復習カードが作成されます。</div>'}
+function startReview(id){currentReview=id;const v=state.vocabulary.find(x=>x.id===id);if(!v)return;document.getElementById('answerBody').innerHTML=`<div class="sub">韓国語 → 日本語</div><h2 style="font-size:30px">${esc(v.lemma)}</h2><button style="width:100%" onclick="revealAnswer('${id}')">答えを見る</button><div id="revealed"></div>`;openSheet('answerSheet')}
+function revealAnswer(id){const v=state.vocabulary.find(x=>x.id===id);document.getElementById('revealed').innerHTML=`<div class="card"><h2>${esc(v.meaningJa||'意味未登録')}</h2><p>${esc(v.examples?.[0]?.sentence||'')}</p></div><p>自己評価を選んでください</p><div class="inline-actions"><button class="secondary" onclick="gradeReview('${id}',0)">忘れた</button><button class="secondary" onclick="gradeReview('${id}',1)">難しい</button></div><div class="inline-actions"><button onclick="gradeReview('${id}',2)">正解</button><button onclick="gradeReview('${id}',3)">簡単</button></div>`}
+function gradeReview(id,grade){const v=state.vocabulary.find(x=>x.id===id);if(!v)return;const now=new Date();let days=grade===0?1:grade===1?1:grade===2?Math.max(2,Math.round((v.interval||1)*v.ease)):Math.max(4,Math.round((v.interval||1)*v.ease*1.5));if(grade===0){v.ease=Math.max(1.3,v.ease-.2);v.status='苦手'}else if(grade===1){v.ease=Math.max(1.3,v.ease-.1);v.status='復習中'}else{v.interval=days;v.ease=Math.min(3.0,v.ease+(grade===3?.15:.05));v.status=days>=21?'習得済み':'復習中';v.correctCount++}v.reviewCount++;v.interval=days;now.setDate(now.getDate()+days);v.nextReviewAt=now.toISOString().slice(0,10);state.reviews.push({id:uid(),vocabularyId:id,reviewedAt:new Date().toISOString(),result:grade>=2?'正解':'不正解',confidence:grade});save();closeSheet('answerSheet');renderAll()}
+function download(name,content,type='application/json'){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function exportData(){download('korean-reading-lab-backup.json',JSON.stringify({...state,exportedAt:new Date().toISOString(),schemaVersion:1},null,2))}
+document.getElementById('backupBtn').onclick=exportData;document.getElementById('exportBtn').onclick=exportData;document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());if(!data.articles||!data.vocabulary)throw Error();if(confirm('現在のデータを置き換えて復元しますか？')){state={articles:data.articles,vocabulary:data.vocabulary,reviews:data.reviews||[],settings:data.settings||{}};save();renderAll();alert('復元しました。')}}catch(err){alert('バックアップJSONを読み込めませんでした。')}e.target.value=''};
+document.getElementById('clearBtn').onclick=()=>{if(confirm('すべての学習データを削除します。この操作は取り消せません。')){state={articles:[],vocabulary:[],reviews:[],settings:{}};save();renderAll();nav('home')}};
+load();
+</script>
+</body></html>
